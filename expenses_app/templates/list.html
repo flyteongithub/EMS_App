@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}All expenses{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">All expenses</h1>
+
+{% if expenses %}
+<div class="table-responsive">
+    <table class="table table-striped" aria-label="List of expenses">
+        <thead>
+            <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
+                <th scope="col" class="text-end">Cost</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in expenses %}
+            <tr>
+                <td>{{ e.date }}</td>
+                <td><span class="badge bg-secondary text-capitalize">{{ e.expense_type.value }}</span></td>
+                <td>{{ e.description }}</td>
+                <td class="text-end">
+                    <span class="visually-hidden">amount in pounds</span>£{{ "%.2f"|format(e.cost_gbp) }}
+                </td>
+                <td>
+                    <a class="btn btn-sm btn-outline-primary"
+                       href="{{ url_for('web.detail_view', expense_id=e.id) }}">View</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    <p class="text-muted">No expenses yet. <a href="{{ url_for('web.new_view') }}">Add your first one</a>.</p>
+{% endif %}
+{% endblock %}

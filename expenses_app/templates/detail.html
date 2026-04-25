@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Expense #{{ expense.id }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('web.list_view') }}">All expenses</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Expense #{{ expense.id }}</li>
+    </ol>
+</nav>
+
+<h1 class="h3 mb-4">Expense detail</h1>
+
+<dl class="row col-md-8">
+    <dt class="col-sm-3">Date</dt>
+    <dd class="col-sm-9">{{ expense.date }}</dd>
+
+    <dt class="col-sm-3">Type</dt>
+    <dd class="col-sm-9 text-capitalize">{{ expense.expense_type.value }}</dd>
+
+    <dt class="col-sm-3">Description</dt>
+    <dd class="col-sm-9">{{ expense.description }}</dd>
+
+    <dt class="col-sm-3">Cost</dt>
+    <dd class="col-sm-9">
+        <span class="visually-hidden">amount in pounds</span>£{{ "%.2f"|format(expense.cost_gbp) }}
+    </dd>
+</dl>
+
+<a href="{{ url_for('web.list_view') }}" class="btn btn-secondary">Back to list</a>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Add expense{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">Add expense</h1>
+
+<form method="post" novalidate class="col-md-6">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+        <label for="date" class="form-label">{{ form.date.label.text }}</label>
+        {{ form.date(id="date", class="form-control",
+                     **{"aria-describedby": "date-errors" if form.date.errors else ""}) }}
+        {% if form.date.errors %}
+            <div id="date-errors" class="invalid-feedback d-block">
+                {% for err in form.date.errors %}<div>{{ err }}</div>{% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="mb-3">
+        <label for="cost_gbp" class="form-label">{{ form.cost_gbp.label.text }}</label>
+        {{ form.cost_gbp(id="cost_gbp", class="form-control", step="0.01",
+                        **{"aria-describedby": "cost-errors" if form.cost_gbp.errors else ""}) }}
+        {% if form.cost_gbp.errors %}
+            <div id="cost-errors" class="invalid-feedback d-block">
+                {% for err in form.cost_gbp.errors %}<div>{{ err }}</div>{% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="mb-3">
+        <label for="description" class="form-label">{{ form.description.label.text }}</label>
+        {{ form.description(id="description", class="form-control",
+                            **{"aria-describedby": "desc-errors" if form.description.errors else ""}) }}
+        {% if form.description.errors %}
+            <div id="desc-errors" class="invalid-feedback d-block">
+                {% for err in form.description.errors %}<div>{{ err }}</div>{% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="mb-3">
+        <label for="expense_type" class="form-label">{{ form.expense_type.label.text }}</label>
+        {{ form.expense_type(id="expense_type", class="form-select",
+                             **{"aria-describedby": "type-errors" if form.expense_type.errors else ""}) }}
+        {% if form.expense_type.errors %}
+            <div id="type-errors" class="invalid-feedback d-block">
+                {% for err in form.expense_type.errors %}<div>{{ err }}</div>{% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save expense</button>
+    <a href="{{ url_for('web.list_view') }}" class="btn btn-link">Cancel</a>
+</form>
+{% endblock %}
