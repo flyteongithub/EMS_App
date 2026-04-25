@@ -27,5 +27,12 @@
     </dd>
 </dl>
 
-<a href="{{ url_for('web.list_view') }}" class="btn btn-secondary">Back to list</a>
+<div class="d-flex gap-2">
+    <a href="{{ url_for('web.list_view') }}" class="btn btn-secondary">Back to list</a>
+
+    <form method="post" action="{{ url_for('web.delete_view', expense_id=expense.id) }}"
+          onsubmit="return confirm('Delete this expense? This cannot be undone.');">
+        <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+</div>
 {% endblock %}

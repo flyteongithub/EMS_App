@@ -78,3 +78,15 @@ def get_expense(expense_id):
     if row is None:
         return jsonify({"error": "Not found"}), 404
     return jsonify(Expense.from_row(row).to_dict())
+
+
+@api_bp.delete("/expenses/<int:expense_id>")
+def delete_expense(expense_id):
+    db = get_db()
+    # check if expense exists
+    row = db.execute("SELECT id FROM expenses WHERE id = ?", (expense_id,)).fetchone()
+    if row is None:
+        return jsonify({"error": "Not found"}), 404
+    db.execute("DELETE FROM expenses WHERE id = ?", (expense_id,))
+    db.commit()
+    return "", 204

@@ -59,3 +59,15 @@ def detail_view(expense_id):
         abort(404)
     expense = Expense.from_row(row)
     return render_template("detail.html", expense=expense)
+
+
+@web_bp.route("/delete/<int:expense_id>", methods=["POST"])
+def delete_view(expense_id):
+    db = get_db()
+    row = db.execute("SELECT id FROM expenses WHERE id = ?", (expense_id,)).fetchone()
+    if row is None:
+        abort(404)
+    db.execute("DELETE FROM expenses WHERE id = ?", (expense_id,))
+    db.commit()
+    flash("Expense deleted", "success")
+    return redirect(url_for("web.list_view"))
