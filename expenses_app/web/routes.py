@@ -1,7 +1,8 @@
-from flask import Blueprint, render_template, redirect, url_for, flash, abort
+from flask import Blueprint, render_template, redirect, url_for, flash, abort, request
 
 from ..db import get_db
 from ..models import Expense
+from ..api.expenses import query_expenses
 from .forms import ExpenseForm
 
 
@@ -10,12 +11,21 @@ web_bp = Blueprint("web", __name__)
 
 @web_bp.route("/")
 def list_view():
-    db = get_db()
-    rows = db.execute(
-        "SELECT id, date, cost_gbp, description, expense_type FROM expenses ORDER BY date DESC, id DESC"
-    ).fetchall()
-    expenses = [Expense.from_row(r) for r in rows]
-    return render_template("list.html", expenses=expenses)
+    expense_type = request.args.get("expense_type", "")
+    date_from = request.args.get("date_from", "")
+    date_to = request.args.get("date_to", "")
+    expenses = query_expenses(
+        expense_type=expense_type or None,
+        date_from=date_from or None,
+        date_to=date_to or None,
+    )
+    return render_template(
+        "list.html",
+        expenses=expenses,
+        f_type=expense_type,
+        f_from=date_from,
+        f_to=date_to,
+    )
 
 
 @web_bp.route("/new", methods=["GET", "POST"])

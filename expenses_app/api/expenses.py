@@ -9,13 +9,40 @@ from ..schemas import expense_schema
 api_bp = Blueprint("api", __name__)
 
 
+VALID_TYPES = {"travel", "food", "other"}
+
+
+def query_expenses(expense_type=None, date_from=None, date_to=None):
+    """Run the filtered SELECT and return a list of Expense objects."""
+    # build the filter query bit by bit
+    sql = "SELECT id, date, cost_gbp, description, expense_type FROM expenses"
+    clauses = []
+    params = []
+    if expense_type and expense_type in VALID_TYPES:
+        clauses.append("expense_type = ?")
+        params.append(expense_type)
+    if date_from:
+        clauses.append("date >= ?")
+        params.append(date_from)
+    if date_to:
+        clauses.append("date <= ?")
+        params.append(date_to)
+    if clauses:
+        sql += " WHERE " + " AND ".join(clauses)
+    sql += " ORDER BY date DESC, id DESC"
+
+    rows = get_db().execute(sql, params).fetchall()
+    return [Expense.from_row(r) for r in rows]
+
+
 @api_bp.get("/expenses")
 def list_expenses():
-    db = get_db()
-    rows = db.execute(
-        "SELECT id, date, cost_gbp, description, expense_type FROM expenses ORDER BY date DESC, id DESC"
-    ).fetchall()
-    return jsonify([Expense.from_row(r).to_dict() for r in rows])
+    expenses = query_expenses(
+        expense_type=request.args.get("expense_type"),
+        date_from=request.args.get("date_from"),
+        date_to=request.args.get("date_to"),
+    )
+    return jsonify([e.to_dict() for e in expenses])
 
 
 @api_bp.post("/expenses")

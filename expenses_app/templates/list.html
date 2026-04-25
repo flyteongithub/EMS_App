@@ -4,6 +4,30 @@
 {% block content %}
 <h1 class="h3 mb-4">All expenses</h1>
 
+<form method="get" class="row g-2 mb-4" aria-label="Filter expenses">
+    <div class="col-md-3">
+        <label for="filter-type" class="form-label">Type</label>
+        <select id="filter-type" name="expense_type" class="form-select">
+            <option value="">All</option>
+            <option value="travel" {% if f_type == 'travel' %}selected{% endif %}>Travel</option>
+            <option value="food" {% if f_type == 'food' %}selected{% endif %}>Food</option>
+            <option value="other" {% if f_type == 'other' %}selected{% endif %}>Other</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label for="filter-from" class="form-label">Date from</label>
+        <input id="filter-from" type="date" name="date_from" value="{{ f_from }}" class="form-control">
+    </div>
+    <div class="col-md-3">
+        <label for="filter-to" class="form-label">Date to</label>
+        <input id="filter-to" type="date" name="date_to" value="{{ f_to }}" class="form-control">
+    </div>
+    <div class="col-md-3 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-primary">Filter</button>
+        <a href="{{ url_for('web.list_view') }}" class="btn btn-outline-secondary">Reset</a>
+    </div>
+</form>
+
 {% if expenses %}
 <div class="table-responsive">
     <table class="table table-striped" aria-label="List of expenses">
