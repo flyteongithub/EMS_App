@@ -80,6 +80,18 @@ def get_expense(expense_id):
     return jsonify(Expense.from_row(row).to_dict())
 
 
+@api_bp.get("/expenses/summary")
+def summary():
+    db = get_db()
+    rows = db.execute(
+        "SELECT expense_type, SUM(cost_gbp) AS total FROM expenses GROUP BY expense_type"
+    ).fetchall()
+    totals = {"travel": 0.0, "food": 0.0, "other": 0.0}
+    for r in rows:
+        totals[r["expense_type"]] = float(r["total"] or 0.0)
+    return jsonify(totals)
+
+
 @api_bp.delete("/expenses/<int:expense_id>")
 def delete_expense(expense_id):
     db = get_db()

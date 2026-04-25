@@ -61,6 +61,19 @@ def detail_view(expense_id):
     return render_template("detail.html", expense=expense)
 
 
+@web_bp.route("/summary")
+def summary_view():
+    db = get_db()
+    rows = db.execute(
+        "SELECT expense_type, SUM(cost_gbp) AS total FROM expenses GROUP BY expense_type"
+    ).fetchall()
+    totals = {"travel": 0.0, "food": 0.0, "other": 0.0}
+    for r in rows:
+        totals[r["expense_type"]] = float(r["total"] or 0.0)
+    grand = sum(totals.values())
+    return render_template("summary.html", totals=totals, grand=grand)
+
+
 @web_bp.route("/delete/<int:expense_id>", methods=["POST"])
 def delete_view(expense_id):
     db = get_db()

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Summary{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">Summary by category</h1>
+
+<table class="table table-bordered col-md-6" aria-label="Total spend by category">
+    <thead>
+        <tr>
+            <th scope="col">Category</th>
+            <th scope="col" class="text-end">Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cat, total in totals.items() %}
+        <tr>
+            <th scope="row" class="text-capitalize">{{ cat }}</th>
+            <td class="text-end">
+                <span class="visually-hidden">amount in pounds</span>£{{ "%.2f"|format(total) }}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr>
+            <th scope="row">Total</th>
+            <td class="text-end">
+                <span class="visually-hidden">amount in pounds</span>£{{ "%.2f"|format(grand) }}
+            </td>
+        </tr>
+    </tfoot>
+</table>
+{% endblock %}
