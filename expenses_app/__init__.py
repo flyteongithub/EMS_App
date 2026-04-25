@@ -16,5 +16,7 @@ def create_app(config_class=DevConfig):
     db.init_app(app)
     db.init_db(app)
 
-    # blueprints get registered here as we add them
+    from .api.expenses import api_bp
+    app.register_blueprint(api_bp, url_prefix="/api")
+
     return app
