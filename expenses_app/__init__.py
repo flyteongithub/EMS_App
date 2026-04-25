@@ -7,7 +7,7 @@ from .config import DevConfig
 
 def create_app(config_class=DevConfig):
     """Application factory. Builds and configures the Flask app."""
-    app = Flask(__name__, instance_relative_config=False)
+    app = Flask(__name__)
     app.config.from_object(config_class)
 
     # make sure the instance folder exists for the sqlite file
