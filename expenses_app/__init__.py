@@ -17,6 +17,8 @@ def create_app(config_class=DevConfig):
     db.init_db(app)
 
     from .api.expenses import api_bp
+    from .web.routes import web_bp
     app.register_blueprint(api_bp, url_prefix="/api")
+    app.register_blueprint(web_bp)
 
     return app
