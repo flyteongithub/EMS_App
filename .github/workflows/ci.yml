@@ -25,4 +25,4 @@ jobs:
           pip install pytest pytest-cov hypothesis beautifulsoup4
 
       - name: Run tests with coverage
-        run: pytest --cov=expenses_app -v
+        run: python -m pytest --cov=expenses_app -v

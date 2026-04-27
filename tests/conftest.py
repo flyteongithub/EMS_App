@@ -1,12 +1,19 @@
 import pytest
 from expenses_app import create_app
 from expenses_app.config import TestConfig
+from expenses_app.db import get_db, SCHEMA
 
 
 @pytest.fixture
 def app():
     app = create_app(TestConfig)
+
+    # For :memory: databases each connection gets a fresh empty db,
+    # so we need to create the table before every request context
     with app.app_context():
+        db = get_db()
+        db.executescript(SCHEMA)
+        db.commit()
         yield app
 
 
